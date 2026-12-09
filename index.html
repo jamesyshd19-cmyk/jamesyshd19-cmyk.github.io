@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#191715" data-light="#f4ecdd" data-dark="#191715">
+  <meta name="description" content="James Yoshida is a Toronto high school student who builds websites and Mac tools, fixes open-source bugs, and helps run a student competition.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="James Yoshida — Projects and Portfolio">
+  <meta property="og:description" content="I’m James Yoshida, a Toronto high school student who builds websites, fixes open-source bugs, and helps run a student competition.">
+  <script src="theme.js"></script>
+  <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.preload='on'}catch{}</script>
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <title>James Yoshida</title>
+  <style>
+    @font-face{font-family:Bricolage;src:url('assets/fonts/bricolage-grotesque.woff2') format('woff2');font-weight:400 650;font-style:normal;font-display:swap}
+    :root{color-scheme:dark;--background:#0d1721;--foreground:#eaf2f8;--card:#162431;--muted-foreground:#b4c3d0;--border:#344655;--primary:#8cc8f5;--ring:#8cc8f5;--radius:12px;--font-sans:Bricolage,sans-serif}
+    :root[data-theme="light"]{color-scheme:light;--background:#f2f6f8;--foreground:#172734;--card:#e5edf2;--muted-foreground:#516473;--border:#c1ced8;--primary:#1b5e88;--ring:#1b5e88}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{margin:0;background:var(--background);color:var(--foreground);font:400 17px/1.65 var(--font-sans);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+    ::selection{background:var(--primary);color:var(--background)}
+    a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+    a:hover{color:var(--primary)}
+    .skip-link:hover{color:var(--background)}
+    a:focus-visible{outline:2px solid var(--ring);outline-offset:6px;border-radius:3px}
+    a{transition:color 150ms ease-out}
+    p,h1,h2,h3,li{text-wrap:pretty}
+    p{margin:0 0 20px;color:var(--muted-foreground)}
+    img{display:block;max-width:100%;height:auto}
+    .page{max-width:1104px;margin:0 auto;padding:0 48px}
+    .skip-link{position:absolute;left:24px;top:-80px;padding:12px 20px;background:var(--foreground);color:var(--background);z-index:5}
+    .skip-link:focus{top:16px}
+    .site-header{display:flex;align-items:center;justify-content:space-between;gap:32px;min-height:104px;border-bottom:1px solid var(--border)}
+    .site-name{font-size:18px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+    nav{display:flex;gap:28px;font-size:15px}
+    nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted-foreground)}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) 320px;align-items:center;gap:80px;padding:80px 0 88px}
+    h1{margin:0 0 28px;font-size:clamp(60px,7vw,82px);font-weight:550;line-height:.99;letter-spacing:-.04em}
+    .introduction{max-width:560px}
+    .introduction p{font-size:19px;line-height:1.65}
+    .introduction p:first-of-type{color:var(--foreground)}
+    .hero-links{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px}
+    .arrow-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;font-size:15px;text-decoration:none}
+    .arrow-link .word{border-bottom:1px solid var(--border)}
+    .arrow{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+    .portrait{margin:0}
+    .work{padding:56px 0 64px;border-top:1px solid var(--border)}
+    h2{font-size:32px;line-height:1.25;letter-spacing:-.025em;font-weight:550;margin:0 0 36px}
+    h3{font-size:24px;line-height:1.3;letter-spacing:-.02em;font-weight:550;margin:0 0 12px}
+
+    .goals{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;padding:56px 0 64px;border-top:1px solid var(--border)}
+    .goals h2{margin:0}
+    .goals ul{list-style:none;margin:0;padding:0}
+    .goals li{padding:0 0 24px;margin:0 0 24px;border-bottom:1px solid var(--border);color:var(--muted-foreground);font-size:18px;line-height:1.7}
+    .goals li:last-child{padding-bottom:16px;margin-bottom:0;border-bottom:none}
+    .elsewhere{display:flex;align-items:baseline;justify-content:space-between;gap:32px;padding:48px 0 64px;border-top:1px solid var(--border)}
+    .elsewhere h2{margin:0;font-size:26px}
+    .profile-links{display:flex;flex-wrap:wrap;gap:28px}
+    .site-footer{display:flex;justify-content:space-between;gap:24px;padding:24px 0 32px;border-top:1px solid var(--border);color:var(--muted-foreground);font-size:14px}
+    @media(max-width:900px){.page{padding:0 32px}.hero{gap:40px;grid-template-columns:minmax(0,1fr) 280px}.goals{grid-template-columns:200px 1fr;gap:40px}}
+    @media(max-width:680px){.page{padding:0 24px}.site-header{min-height:88px;gap:16px;flex-wrap:wrap;padding:16px 0}.site-name{font-size:17px}nav{gap:20px;font-size:14px}.hero{grid-template-columns:1fr;gap:32px;padding:48px 0 56px}.introduction{max-width:520px}h1{font-size:64px;margin-bottom:24px}.introduction p{font-size:18px}.hero-links{gap:24px;margin-top:16px}.work{padding:40px 0 48px}h2{font-size:28px;margin-bottom:28px}.goals{grid-template-columns:1fr;gap:24px;padding:40px 0 48px}.goals li{font-size:17px;padding-bottom:20px;margin-bottom:20px}.elsewhere{display:block;padding:36px 0 40px}.elsewhere h2{font-size:26px;margin-bottom:20px}.profile-links{gap:24px}.site-footer{font-size:14px;flex-wrap:wrap}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a{transition:none}}
+
+    /* The portrait and its project links are styled in portfolio-refinement.css. */
+    [hidden]{display:none!important}
+    [data-name-line]{display:block}
+    .hero{grid-template-columns:minmax(0,1fr) 360px;gap:72px;padding:64px 0 72px}
+    .theme-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--foreground);font:400 14px var(--font-sans);cursor:pointer}
+    .theme-toggle:hover{border-color:var(--primary)}
+    .theme-toggle:focus-visible{outline:2px solid var(--ring);outline-offset:4px}
+    .theme-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+    [data-motion-row]{position:relative}
+    [data-row-part]{display:block}
+    a[data-row-part]{display:inline-flex}
+    .row-rule{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--primary);opacity:0;transform-origin:left;pointer-events:none}
+    [data-motion-row] .row-rule{opacity:.85;transform:scaleX(var(--line-progress,0))}
+    .goals li{overflow:hidden}
+    .goals .row-rule{bottom:0}
+    @media(prefers-reduced-motion:no-preference){
+      html[data-motion="on"] .map-logo,html[data-motion="on"] .arrow{transition:transform 220ms cubic-bezier(.16,1,.3,1)}
+      html[data-motion="on"] .map-node:hover .map-logo,html[data-motion="on"] .map-node:focus-visible .map-logo{transform:scale(1.08)}
+      html[data-motion="on"] .arrow-link:hover .arrow,html[data-motion="on"] .arrow-link:focus-visible .arrow{transform:translate(2px,-2px)}
+      html[data-motion="on"] [data-motion-row]:focus-within [data-row-icon],html[data-motion="on"] [data-motion-row]:focus-within .arrow{transition:none;transform:none}
+    }
+    html[data-motion="off"]{scroll-behavior:auto}
+    html[data-motion="off"] a{transition:none}
+    @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) 340px;gap:32px}}
+
+    html{scrollbar-color:var(--border) var(--background)}
+    @media(max-width:680px){
+      .hero{grid-template-columns:minmax(0,1fr) 160px;gap:20px 16px;padding:32px 0 40px;align-items:center}
+      .introduction{display:contents}
+      .hero h1{grid-column:1;grid-row:1;font-size:44px;line-height:1.02;margin:0}
+      .hero .introduction>p{grid-column:1/-1;margin:0;font-size:18px;line-height:1.6}
+      .hero-links{grid-column:1/-1;margin:0;gap:24px}
+    }
+    @media(max-width:360px){
+      .hero{grid-template-columns:minmax(0,1fr) 136px;gap:20px 16px}
+      .hero h1{font-size:36px}
+    }
+
+  </style>
+  <link rel="stylesheet" href="portfolio-refinement.css">
+  <link rel="stylesheet" href="editorial.css?v=30dee80ef227">
+  <link rel="stylesheet" href="preview.css?v=c4f52961d087">
+  <script defer src="phone-menu.js?v=51be57a7239c"></script>
+  <script defer src="motion.js"></script>
+  <script type="module" src="assets/generated/site-effects.js?v=c512b351c472"></script>
+</head>
+<body>
+  <div class="boot-curtain" aria-hidden="true"><i></i><i></i></div>
+  <a class="skip-link" href="#home">Skip to content</a>
+  <div class="page preview-page">
+    <div data-ascii-wake aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="site-name" href="#home">James Yoshida</a>
+      <button class="phone-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>
+        Menu <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+      </button>
+      <nav id="site-navigation" aria-label="Main navigation"><a href="#about-me">About Me</a><a href="#work">Work</a><a href="#open-source">Open Source</a><a href="#leadership">Leadership</a><a href="#direction">Goals</a><a href="#profiles">Links</a></nav>
+      <button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to light mode" hidden><span class="theme-icons" aria-hidden="true"><svg class="sun-icon" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.5"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4M3.6 16.4 5 15M15 5l1.4-1.4"/></svg><svg class="moon-icon" viewBox="0 0 20 20"><path d="M16.8 12.3A7.2 7.2 0 0 1 7.7 3.2 7.2 7.2 0 1 0 16.8 12.3Z"/></svg></span><span class="theme-name" data-theme-name>Light mode</span></button>
+    </header>
+    <main>
+      <section class="hero wallpaper" data-motion-stage id="home" aria-labelledby="intro-title">
+        <div class="hero-content">
+          <div class="introduction">
+            <h1 id="intro-title"><span data-name-line>James</span> <span data-name-line>Yoshida</span></h1>
+            <p>I’m James Yoshida, a Toronto high school student who builds websites, fixes open-source bugs, and helps run a student competition.</p>
+            <div class="hero-links">
+              <a class="arrow-link" href="mailto:jamesyoshida19@gmail.com"><span class="word">Email</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+              <a class="arrow-link" href="https://www.linkedin.com/in/james-yshd/" target="_blank" rel="noopener noreferrer"><span class="word">LinkedIn</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+              <a class="arrow-link" href="https://github.com/jamesyshd19-cmyk" target="_blank" rel="noopener noreferrer"><span class="word">GitHub</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+            </div>
+          </div>
+          <figure class="portrait">
+            <img class="portrait-photo" src="assets/optimized/james-yoshida-terracotta.jpg" width="1000" height="1000" alt="James Yoshida" decoding="async">
+          </figure>
+        </div>
+      </section>
+      <section class="about-me" id="about-me" aria-labelledby="about-title">
+        <div class="about-copy">
+          <h2 id="about-title">About Me</h2>
+          <p>I like figuring out what makes something easier to use, whether that means fixing a bug or explaining Git to someone who’s never used it. In Junior Achievement, I want my teammates to feel comfortable making website changes themselves. Outside of tech, I’ve captained a competitive ultimate team. Both have taught me to communicate clearly and take feedback.</p>
+        </div>
+        <div class="about-accordion" data-about-accordion>
+          <div class="acc acc-fallback">
+            <div class="acc-cell" data-shot="group"><img src="assets/optimized/about/group.jpg" alt="James standing with a group in front of a large map" loading="lazy" decoding="async"></div>
+            <div class="acc-cell" data-shot="terminal"><img src="assets/optimized/about/terminal-x26.jpg" alt="James on the right in a blue suit with the Terminal X26 screen behind him" loading="lazy" decoding="async"></div>
+            <div class="acc-cell" data-shot="desk"><img src="assets/about/desk-workspace.jpg" alt="James at his desk with a laptop and an external monitor" loading="lazy" decoding="async"></div>
+            <div class="acc-cell" data-shot="trail"><img src="assets/optimized/about/trail.jpg" alt="James with a backpack on a wooded trail" loading="lazy" decoding="async"></div>
+          </div>
+        </div>
+      </section>
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="work-heading">
+          <h2 data-motion-reveal id="work-title">What I’m working on</h2>
+          <nav class="portrait-projects" data-motion-map aria-label="Jump to a project">
+            <a class="map-node" data-map-node="focusbank" href="#focusbank" aria-label="Jump to FocusBank"><span class="map-route" data-project-route="focusbank" aria-hidden="true"></span><img class="map-logo" src="assets/optimized/logos/focusbank.png" width="256" height="256" alt=""><span>FocusBank</span></a>
+            <a class="map-node" data-map-node="oncue" href="#oncue" aria-label="Jump to OnCue"><span class="map-route" data-project-route="oncue" aria-hidden="true"></span><span class="oncue-mark" aria-hidden="true"><img src="assets/optimized/logos/oncue.png" width="2172" height="724" alt=""></span><span>OnCue</span></a>
+            <a class="map-node" data-map-node="future-founders" href="#future-founders" aria-label="Jump to Future Founders"><span class="map-route" data-project-route="future-founders" aria-hidden="true"></span><img class="map-logo map-logo-founders" src="assets/optimized/logos/future-founders.png" width="320" height="320" alt=""><span>Future Founders</span></a>
+            <a class="map-node" data-map-node="north-star" href="#north-star" aria-label="Jump to North Star"><span class="map-route" data-project-route="north-star" aria-hidden="true"></span><img class="map-logo" src="assets/optimized/logos/north-star.png" width="256" height="256" alt=""><span>North Star</span></a>
+            <a class="map-node" data-map-node="dashboard" href="#dashboard" aria-label="Jump to Dashboard"><span class="map-route" data-project-route="dashboard" aria-hidden="true"></span><img class="map-logo" src="assets/optimized/logos/dashboard.png" width="256" height="256" alt=""><span>Dashboard</span></a>
+          </nav>
+        </div>
+        <article class="work-project" id="focusbank" data-project="focusbank" data-motion-row="focusbank" aria-labelledby="focusbank-title">
+          <div class="work-project-copy">
+            <h3 id="focusbank-title" data-row-part>FocusBank</h3>
+            <p data-row-part>I built FocusBank because I wanted a better way to take breaks while studying. Study or work earns minutes, and <a href="https://github.com/jamesyshd19-cmyk/FocusBank-Public/blob/main/Project/Sources/FocusBankCore/Domain.swift#L207" target="_blank" rel="noopener noreferrer">the time bank</a> saves any I don’t use.</p>
+            <a class="text-action" data-row-part href="https://github.com/jamesyshd19-cmyk/FocusBank-Public" target="_blank" rel="noopener noreferrer">View FocusBank on GitHub</a>
+          </div>
+          <a class="work-project-preview" href="assets/projects/focusbank-home.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size FocusBank preview">
+            <img src="assets/optimized/projects/focusbank-home.jpg" width="2120" height="1640" alt="FocusBank showing a four-minute balance and a study goal with sample data" loading="lazy" decoding="async">
+          </a>
+          <span class="row-rule" data-row-rule aria-hidden="true"></span>
+        </article>
+        <article class="work-project" id="oncue" data-project="oncue" data-motion-row="oncue" aria-labelledby="oncue-title">
+          <div class="work-project-copy">
+            <h3 id="oncue-title" data-row-part>OnCue</h3>
+            <p data-row-part>At Terminal X26, I built a voice-driven presentation app with Aryan Ishani and Zain. I helped build the part that turns a presenter’s numbers into a live chart the audience can follow.</p>
+            <a class="text-action" data-row-part href="https://github.com/jamesyshd19-cmyk/terminal-x26" target="_blank" rel="noopener noreferrer">View OnCue on GitHub</a>
+          </div>
+          <a class="work-project-preview" href="assets/projects/oncue-slide.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size OnCue sample slide">
+            <img src="assets/projects/oncue-slide.png" width="1200" height="760" alt="OnCue rehearsal slide comparing no-show rates for two ticket types using sample data" loading="lazy" decoding="async">
+          </a>
+          <span class="row-rule" data-row-rule aria-hidden="true"></span>
+        </article>
+        <article class="work-project" id="future-founders" data-project="future-founders" data-motion-row="future-founders" aria-labelledby="future-founders-title">
+          <div class="work-project-copy">
+            <h3 id="future-founders-title" data-row-part>Future Founders Case Challenge</h3>
+            <p data-row-part>I co-founded Future Founders to give Grade 7 and 8 students a place to try a business case competition. As Director of Operations, I work on the website and help plan the pilot.</p>
+            <a class="text-action" data-row-part href="https://future-founders-case-challenge.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Future Founders</a>
+          </div>
+          <figure class="work-project-preview work-project-preview--founders">
+            <img src="assets/projects/future-founders-website.jpg" width="1200" height="750" alt="Cropped Future Founders site preview introducing the case challenge for Grade 7 and 8 students" loading="lazy" decoding="async">
+          </figure>
+          <span class="row-rule" data-row-rule aria-hidden="true"></span>
+        </article>
+        <article class="work-project" id="north-star" data-project="north-star" data-motion-row="north-star" aria-labelledby="north-star-title">
+          <div class="work-project-copy">
+            <h3 id="north-star-title" data-row-part>North Star</h3>
+            <p data-row-part>In my Mac fork of <a href="https://github.com/vorssaint/vorssaint-utils" target="_blank" rel="noopener noreferrer">Vorssaint</a>, I added Agent Characters and compact Reminders so I can check agent activity and tasks from the Dynamic Island. The upstream code and character geometry retain their <a href="https://github.com/jamesyshd19-cmyk/North-Star-Public/blob/main/Source/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0-or-later</a> license.</p>
+            <a class="text-action" data-row-part href="https://github.com/jamesyshd19-cmyk/North-Star-Public" target="_blank" rel="noopener noreferrer">View North Star on GitHub</a>
+          </div>
+          <a class="work-project-preview work-project-preview--agent-characters" href="assets/projects/north-star-agent-characters.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size North Star Agent Characters preview">
+            <img src="assets/projects/north-star-agent-characters.png" width="608" height="880" alt="North Star’s Agent Characters gallery showing two sample tasks and their statuses" loading="lazy" decoding="async">
+          </a>
+          <span class="row-rule" data-row-rule aria-hidden="true"></span>
+        </article>
+        <article class="work-project" id="dashboard" data-project="dashboard" data-motion-row="dashboard" aria-labelledby="dashboard-title">
+          <div class="work-project-copy">
+            <h3 id="dashboard-title" data-row-part>Personal Automation Dashboard</h3>
+            <p data-row-part>I built this Mac dashboard so I can see where files will go before I move them. The <a href="https://github.com/jamesyshd19-cmyk/personal-automation-dashboard-public/blob/main/src/public/sorter-queue.js#L54" target="_blank" rel="noopener noreferrer">review queue</a> shows each destination, and History &amp; Undo records what happened.</p>
+            <a class="text-action" data-row-part href="https://github.com/jamesyshd19-cmyk/personal-automation-dashboard-public" target="_blank" rel="noopener noreferrer">View Dashboard on GitHub</a>
+          </div>
+          <a class="work-project-preview" href="assets/projects/dashboard-review.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size Dashboard sample plan">
+            <img src="assets/optimized/projects/dashboard-review.jpg" width="2880" height="2200" alt="Dashboard sample showing proposed file destinations and example History and Undo receipts" loading="lazy" decoding="async">
+          </a>
+          <span class="row-rule" data-row-rule aria-hidden="true"></span>
+        </article>
+      </section>
+      <section class="open-source" id="open-source" aria-labelledby="open-source-title">
+        <div class="open-source-intro">
+          <h2 data-motion-reveal id="open-source-title">Open Source</h2>
+          <p data-motion-reveal>I contribute to open-source projects on GitHub. I write tests, fix developer tools, and document setup steps. Here are a few of my merged pull requests.</p>
+          <a class="text-action" href="https://github.com/search?q=is%3Apr+is%3Apublic+author%3Ajamesyshd19-cmyk+-user%3Ajamesyshd19-cmyk&amp;type=pullrequests" target="_blank" rel="noopener noreferrer">Browse public pull requests</a>
+          <div class="contrib-host" data-contribution-graph></div>
+        </div>
+        <ul class="contribution-list">
+          <li data-motion-reveal>
+            <h3>Hindsight</h3>
+            <p>I fixed a bug that could break emoji when the Excel export trimmed long cells, and added tests for it.</p>
+            <a class="text-action" href="https://github.com/RyanDFIR/hindsight/pull/443" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request #443 for Hindsight">View merged pull request #443</a>
+          </li>
+          <li data-motion-reveal>
+            <h3>Woo Variation Doctor</h3>
+            <p>I added a spreadsheet-ready export that summarizes each product’s variations, with checks to keep it from overwriting input or report files.</p>
+            <a class="text-action" href="https://github.com/aamirtechs/woo-variation-doctor/pull/5" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request #5 for Woo Variation Doctor">View merged pull request #5</a>
+          </li>
+          <li data-motion-reveal>
+            <h3>Nightshift</h3>
+            <p>I added build checks for Swift packages and test checks for packages with test targets.</p>
+            <a class="text-action" href="https://github.com/orwa-mahmoud/nightshift/pull/297" target="_blank" rel="noopener noreferrer" aria-label="View pull request #297 for Nightshift">View pull request #297</a>
+          </li>
+          <li data-motion-reveal>
+            <h3>Agent Memory Mini</h3>
+            <p>I added regression tests to check how the command-line interface handles missing or empty memory stores.</p>
+            <a class="text-action" href="https://github.com/Xylos-Labs/agent-memory-mini/pull/36" target="_blank" rel="noopener noreferrer" aria-label="View pull request #36 for Agent Memory Mini">View pull request #36</a>
+          </li>
+          <li data-motion-reveal>
+            <h3>GameDev Toolkit</h3>
+            <p>I updated the Godot 4 linter to flag Godot 3 color constants and suggest replacements.</p>
+            <a class="text-action" href="https://github.com/flxnsee/gamedev-toolkit/pull/15" target="_blank" rel="noopener noreferrer" aria-label="View pull request #15 for GameDev Toolkit">View pull request #15</a>
+          </li>
+          <li data-motion-reveal>
+            <h3>LearnPack</h3>
+            <p>I documented browser setup, offline study, and how to import course packs.</p>
+            <a class="text-action" href="https://github.com/theolodocoder/learnpack/pull/5" target="_blank" rel="noopener noreferrer" aria-label="View pull request #5 for LearnPack">View pull request #5</a>
+          </li>
+        </ul>
+      </section>
+      <section class="leadership" id="leadership" aria-labelledby="leadership-title">
+        <h2 data-motion-reveal id="leadership-title">Leadership</h2>
+        <div class="leadership-entry">
+          <h3 data-motion-reveal>VP of Technology · JA Company Program</h3>
+          <p class="leadership-company" data-motion-reveal>Last Species</p>
+          <p data-motion-reveal>My current team is planning our company website. On last year’s tech team, I helped build the company website and manage Gmail and Instagram.</p>
+        </div>
+      </section>
+      <section class="goals" id="direction" aria-labelledby="goals-title">
+        <h2 data-motion-reveal id="goals-title">What’s next</h2>
+        <ul>
+          <li data-motion-row="goal"><span data-row-part>I’m starting CS50 and aiming to finish it within three months.</span><span class="row-rule" data-row-rule aria-hidden="true"></span></li>
+          <li data-motion-row="goal"><span data-row-part>Write clear setup notes and make my apps easier to share with other people.</span><span class="row-rule" data-row-rule aria-hidden="true"></span></li>
+          <li data-motion-row="goal"><span data-row-part>Build a Future Founders event that feels welcoming to students trying business cases for the first time.</span><span class="row-rule" data-row-rule aria-hidden="true"></span></li>
+          <li data-motion-row="goal"><span data-row-part>Keep exploring web development, practical AI, and entrepreneurship. I’ve written beginner guides on <a href="https://gist.github.com/jamesyshd19-cmyk/2e4aec6538caa1be98350faf817bf2a1" target="_blank" rel="noopener noreferrer">Git and developer concepts</a> and <a href="https://gist.github.com/jamesyshd19-cmyk/4244b6187e45f3ef400a715bde0ba5d2" target="_blank" rel="noopener noreferrer">building a first AI agent</a>.</span><span class="row-rule" data-row-rule aria-hidden="true"></span></li>
+        </ul>
+      </section>
+      <section class="elsewhere" id="profiles" aria-labelledby="links-title">
+        <h2 data-motion-reveal id="links-title">Find me here</h2>
+        <div class="profile-links">
+          <a class="arrow-link" href="mailto:jamesyoshida19@gmail.com"><span class="word">jamesyoshida19@gmail.com</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+          <a class="arrow-link" href="https://www.linkedin.com/in/james-yshd/" target="_blank" rel="noopener noreferrer"><span class="word">LinkedIn</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+          <a class="arrow-link" href="https://github.com/jamesyshd19-cmyk" target="_blank" rel="noopener noreferrer"><span class="word">GitHub</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+          <a class="arrow-link" href="https://future-founders-case-challenge.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="word">Future Founders</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>James Yoshida</span><span>Projects &amp; portfolio</span></footer>
+  </div>
+</body>
+</html>

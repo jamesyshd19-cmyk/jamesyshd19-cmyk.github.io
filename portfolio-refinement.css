@@ -1,0 +1,79 @@
+/* OnCue and Leadership additions. Link after the inline styles in index.html. */
+
+/* Leadership uses the same two-column editorial rhythm as Goals. */
+.leadership{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;align-items:start;padding:56px 0 64px;border-top:1px solid var(--border)}
+.leadership h2{margin:0}
+.leadership-entry{min-width:0;max-width:62ch}
+.leadership-entry h3{margin:0 0 8px}
+.leadership-entry p{font-size:18px;line-height:1.7}
+.leadership-entry .leadership-company{margin:0 0 16px;font-size:16px;font-weight:550;line-height:1.5;color:var(--foreground)}
+.leadership-entry p:last-child{margin-bottom:0}
+
+/* Isolate the mark from the original wordmark. Its upper edge extends farther right.
+   The white surround keeps the forest-green mark readable in both themes. */
+.feature-heading .oncue-mark{display:block;flex:none;width:64px;height:64px;padding:4px;overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:8px}
+.oncue-mark img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:left center;clip-path:polygon(0 0,90% 0,90% 28%,84% 33%,84% 100%,0 100%);transform:translateX(3px)}
+
+/* Match the hover movement of the other project logos. */
+@media(prefers-reduced-motion:no-preference){
+  html[data-motion="on"] .oncue-mark{transition:transform 220ms cubic-bezier(.16,1,.3,1)}
+  html[data-motion="on"] .featured-project:hover:not(:focus-within) .oncue-mark{transform:translateY(-6px) rotate(-7deg) scale(1.04)}
+}
+
+/* Header targets. Scoped so the project index nav is unaffected. */
+.site-header .site-name{display:inline-flex;align-items:center;min-height:44px}
+.site-header nav a{justify-content:center;min-width:44px}
+
+@media(max-width:900px){
+  .leadership{grid-template-columns:200px minmax(0,1fr);gap:40px}
+}
+
+@media(max-width:680px){
+  .leadership{grid-template-columns:minmax(0,1fr);gap:24px;padding:40px 0 48px}
+  .leadership-entry h3{font-size:22px}
+  .leadership-entry p{font-size:17px}
+  .feature-heading .oncue-mark{width:56px;height:56px}
+}
+
+/* Labeled project links retain their route highlight. */
+.portrait-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.portrait-projects .map-node{position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:60px;padding:10px 0;color:var(--foreground);font-size:14px;font-weight:500;line-height:1.3;text-decoration:none}
+.portrait-projects .map-node:hover{color:var(--primary)}
+.portrait-projects .map-node:focus-visible{outline-offset:3px}
+.portrait-projects .map-logo{flex:none;width:36px;height:36px;object-fit:contain;border-radius:9px}
+.portrait-projects .map-logo-founders{padding:3px;background:#fff}
+.portrait-projects .map-node[data-map-node="oncue"]{grid-column:1/-1}
+.portrait-projects .oncue-mark{display:block;flex:none;width:36px;height:36px;padding:2px;overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:9px}
+.portrait-projects .oncue-mark img{transform:translateX(5%)}
+/* A hairline above each link; the project being read or pointed at is drawn in the accent. */
+.map-route{position:absolute;left:0;right:0;top:0;height:1px;background:var(--border);transform-origin:left;pointer-events:none}
+.map-route[data-active="true"]{height:2px;background:var(--primary)}
+
+/* Theme control in the header. Both icons share one cell so they can swap in place. */
+.site-header nav{margin-left:auto}
+.site-header .theme-toggle{flex:none;justify-content:center;min-width:124px}
+.theme-icons{display:grid;flex:none;width:16px;height:16px}
+.theme-toggle .theme-icons svg{grid-area:1/1}
+.theme-toggle .moon-icon,:root[data-theme="light"] .theme-toggle .sun-icon{opacity:0;transform:rotate(-75deg) scale(.5)}
+:root[data-theme="light"] .theme-toggle .moon-icon{opacity:1;transform:none}
+
+/* Only a deliberate click animates the icon swap. */
+@media(prefers-reduced-motion:no-preference){
+  html[data-theme-transition="on"] a{transition:none}
+  html[data-theme-transition="on"] .theme-toggle svg{transition:transform 360ms cubic-bezier(.16,1,.3,1),opacity 220ms ease}
+}
+
+@media(max-width:900px){
+  .portrait-projects{gap:0 20px}
+  .portrait-projects .map-node{gap:10px}
+  .site-header .theme-toggle{width:44px;min-width:44px;padding:0}
+  .site-header .theme-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+
+/* On phones, navigation and the theme control share a row in keyboard order. */
+@media(max-width:560px){
+  .site-header{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 8px;padding:12px 0 8px}
+  .site-header .site-name{grid-column:1/-1;justify-self:start}
+  .site-header nav{justify-content:space-between;gap:4px;margin-left:0}
+  .site-header nav a:first-child{justify-content:flex-start}
+}

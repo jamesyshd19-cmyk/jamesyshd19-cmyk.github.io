@@ -1,0 +1,883 @@
+/* The terracotta opening settles into clay and warm editorial surfaces. */
+:root {
+  --background: #30211e;
+  --foreground: #f5e7db;
+  --muted-foreground: #d3b8a8;
+  --card: #432c26;
+  --border: #775346;
+  --rule: #a57968;
+  --primary: #ffac8c;
+  --ring: var(--primary);
+  --portfolio-bridge: #542e26;
+  --portfolio-heading: #ffddc6;
+}
+
+:root[data-theme="light"] {
+  --background: #f7e8d8;
+  --foreground: #35221d;
+  --muted-foreground: #6c4d41;
+  --card: #eed4c0;
+  --border: #c29884;
+  --rule: #916657;
+  --primary: #963a29;
+  --ring: var(--primary);
+  --portfolio-bridge: #e9c6b0;
+  --portfolio-heading: #512c23;
+}
+
+.page.preview-page {
+  --wallpaper-ink: #fff2e1;
+  --wallpaper-accent: #ffcfb3;
+  --wallpaper-fade: clamp(8rem, 24svh, 15rem);
+  --preview-header-height: 5rem;
+  position: relative;
+  isolation: isolate;
+  max-width: none;
+  padding: 0;
+}
+
+.preview-page > .site-header,
+.preview-page .hero-content,
+.preview-page main > section:not(.wallpaper),
+.preview-page > .site-footer {
+  width: min(100% - 2 * var(--gutter), 78rem);
+  margin-inline: auto;
+}
+
+.preview-page > .site-header {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  color: var(--wallpaper-ink);
+  border-bottom-color: #f8ceba63;
+}
+
+.preview-page > .site-header nav a,
+.preview-page > .site-header .theme-toggle {
+  color: inherit;
+}
+
+.preview-page > .site-header a:hover,
+.preview-page > .site-header nav a:hover {
+  color: var(--wallpaper-accent);
+}
+
+.preview-page .wallpaper a:hover { color: #fff9ef; }
+
+.preview-page > .site-header :focus-visible,
+.preview-page .wallpaper :focus-visible {
+  outline-color: var(--wallpaper-ink);
+}
+
+.preview-page .hero.wallpaper {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  align-items: stretch;
+  padding: 0;
+  overflow: clip;
+  color: var(--wallpaper-ink);
+}
+
+/* Both color fields sit below the shared wake and the page content. */
+.preview-page .hero.wallpaper::before,
+.preview-page #about-me::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.preview-page .hero.wallpaper::before {
+  background:
+    linear-gradient(to top, var(--portfolio-bridge) 2px, transparent var(--wallpaper-fade)),
+    radial-gradient(ellipse at 86% 33%, #8f4533, #78392e 55%, #552822 100%);
+}
+
+.preview-page .hero-content {
+  --hero-name-size: clamp(4.9rem, 12.8vw, 11.75rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(14rem, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+  padding-block: calc(var(--preview-header-height) + clamp(1.4rem, 3.5vh, 3.35rem)) clamp(2.25rem, 6vh, 5.5rem);
+}
+
+.preview-page .wallpaper .introduction {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+.preview-page .wallpaper h1 {
+  margin: 0 0 clamp(1.5rem, 5vh, 2.75rem);
+  font: 400 var(--hero-name-size)/.8 var(--font-display);
+  font-size: min(var(--hero-name-size), 28cqi);
+  letter-spacing: -.038em;
+}
+.preview-page .wallpaper h1 [data-name-line]:last-child {
+  margin-inline-start: .19em;
+  color: var(--wallpaper-accent);
+  font-style: italic;
+}
+.preview-page .wallpaper .introduction > p {
+  max-width: 38ch;
+  color: var(--wallpaper-ink);
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  margin: 0;
+}
+.preview-page .wallpaper .hero-links { margin-top: .7rem; gap: 1.3rem; }
+.preview-page .wallpaper .arrow-link .word { border-color: currentColor; }
+
+.preview-page .wallpaper .portrait {
+  grid-row: auto;
+  justify-self: end;
+  width: min(100%, 23rem);
+  margin: 0;
+  border: 1px solid #f8ceba80;
+  padding: .45rem;
+}
+.preview-page .wallpaper .portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+
+.preview-page #about-me {
+  position: relative;
+  width: 100%;
+  padding: 3rem max(var(--gutter), calc((100% - 78rem) / 2));
+}
+
+.preview-page #about-me::before {
+  background: linear-gradient(var(--portfolio-bridge), var(--background));
+}
+.preview-page main > section:not(.wallpaper) h2 { color: var(--portfolio-heading); }
+.preview-page #about-me h2 { margin-bottom: 1rem; }
+.preview-page #about-me p { max-width: 55ch; margin-bottom: 0; }
+.about-copy { min-width: 0; }
+
+.about-accordion {
+  --about-accordion-width: 40rem;
+  --about-accordion-height: clamp(10rem, 45vw, 16.25rem);
+  margin-top: clamp(1.8rem, 4vw, 3rem);
+}
+
+@media (min-width: 901px) {
+  .preview-page #about-me {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  .preview-page #about-me .about-accordion {
+    --about-accordion-width: 100%;
+    --about-accordion-height: clamp(14rem, 25vw, 19rem);
+    min-width: 0;
+    margin-top: 0;
+  }
+}
+
+/* ══ Image accordion ════════════════════════════════════════
+   A row of pictures cropped to slivers, one of which opens
+   under the pointer. The arithmetic of who pays for that is
+   in Accordion.tsx — five grow numbers on five springs — and
+   what is here is the box they negotiate inside and the crop
+   that keeps a photograph a photograph while it happens. */
+.about-accordion .acc {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  /* the strip's radius is set in the component and it is the
+     SAME number every picture takes — see RMAX in
+     Accordion.tsx. It used to be a flat 12 of its own, which
+     cut the first picture's left corners and the last one's
+     right at a radius the other three never saw.
+
+     The clip stays because flex widths land on fractions and a
+     cell can overhang its container by a sub-pixel; it is no
+     longer doing any shaping of its own. */
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  /* a picture is not a text selection, and a finger dragged
+     across the strip should read as a hover rather than as an
+     attempt to scroll the page sideways */
+  touch-action: pan-y;
+}
+
+.about-accordion .acc-cell {
+  position: relative;
+  /* ── the grow number is the WHOLE story ──────────────────
+     `flex-basis: 0` so nothing is reserved before the
+     negotiation starts — with `auto` the pictures' own widths
+     get a vote and the grow numbers only divide what is left
+     over, which makes the same setting mean different things
+     at different counts.
+
+     And `min-width: 0`, which is the one that bites: a flex
+     item will not shrink below its content by default, and
+     the content here is an image. Without it the four
+     pictures paying for the open one stop shrinking at their
+     intrinsic width and the row overflows its own strip. */
+  flex-basis: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  /* the radius is set per cell from the gap — see RMAX in
+     Accordion.tsx — because a rounded picture against a
+     rounded picture with no air between them shows a notch of
+     page at every join */
+  padding: 0;
+  border: 0;
+  background: var(--card);
+}
+
+.about-accordion button.acc-cell {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.about-accordion .acc-cell:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -3px;
+}
+
+.about-accordion .acc-cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* ── `cover`, and the height is what fixes the scale ──────
+     The strip's height never changes, and the pictures are
+     all the same ratio, so the scale `cover` picks never
+     changes either. Widening a cell therefore admits more of
+     the photograph on each side and moves nothing that was
+     already showing — which is what makes this read as a
+     window opening rather than as a picture being pulled
+     about. `contain` would letterbox and a plain width would
+     stretch; both were the wrong answer to the same question. */
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+/* Keep James centered at both widths. The expanded panel reveals more at the same scale. */
+.about-accordion [data-shot="group"] img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 365%;
+  max-width: none;
+  transform: translate(-25%, -35%);
+}
+.about-accordion [data-shot="terminal"] img { object-position: center 52%; }
+.about-accordion [data-shot="desk"] img {
+  object-position: 55% 79%;
+  transform: scale(1.22);
+  transform-origin: 55% 75%;
+  filter: brightness(1.10);
+}
+.about-accordion [data-shot="trail"] img {
+  object-position: center 62%;
+  filter: brightness(1.12);
+}
+
+.about-accordion .acc-fallback {
+  width: min(100%, var(--about-accordion-width));
+  height: var(--about-accordion-height);
+  gap: 8px;
+  border-radius: 8px;
+}
+.about-accordion .acc-fallback .acc-cell { flex-grow: 1; border-radius: 8px; }
+
+.preview-page .work-heading {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: end;
+  gap: 1rem 2rem;
+  padding-block: clamp(2rem, 3.5vw, 3rem) clamp(1.1rem, 2vw, 1.75rem);
+}
+
+.preview-page .work-heading h2 {
+  max-width: none;
+  font-size: clamp(2.5rem, 4.6vw, 4.3rem);
+  text-wrap: balance;
+}
+
+.preview-page .work-heading .portrait-projects { margin: 0; }
+.preview-page .work-heading .map-node { min-height: 48px; padding-block: 10px 0; }
+
+.preview-page #work .work-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(51%, 36rem);
+  grid-template-rows: auto;
+  align-items: center;
+  gap: clamp(1.5rem, 4.4vw, 4.5rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  padding-inline: 0;
+  border-inline: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.work-project-copy { min-width: 0; }
+.work-project-copy h3 {
+  margin: 0 0 .65rem;
+  font-size: clamp(1.8rem, 3.4vw, 3.4rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.work-project-copy p {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.58;
+}
+
+.work-project-copy > .text-action {
+  margin-top: .4rem;
+  text-decoration: underline;
+}
+
+.work-project-preview {
+  position: relative;
+  display: block;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.work-project-preview img { display: block; width: 100%; height: auto; }
+a.work-project-preview:hover { border-color: var(--primary); }
+
+.work-project-preview--agent-characters {
+  aspect-ratio: 4 / 3;
+  background: #000;
+}
+
+.work-project-preview--agent-characters img {
+  position: absolute;
+  inset: .65rem 0 auto;
+  /* Let the fixture's empty black footer fall below the frame. */
+  height: 111%;
+  object-fit: contain;
+  object-position: center top;
+}
+
+/* Show the introduction from the saved design without its old countdown. */
+.work-project-preview--founders { aspect-ratio: 4 / 3; }
+.work-project-preview--founders img {
+  position: absolute;
+  inset-block-start: -32.222%;
+  inset-inline-start: -5%;
+  width: 200%;
+  max-width: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html[data-motion="on"] a.work-project-preview { transition: border-color 160ms ease-out; }
+  html[data-motion="on"] a.work-project-preview img { transition: transform 420ms cubic-bezier(.16,1,.3,1); }
+  html[data-motion="on"] a.work-project-preview:hover img { transform: scale(1.012); }
+}
+
+@media (max-width: 1023px) {
+  .preview-page .work-heading { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .preview-page #work .work-project { grid-template-columns: 1fr; align-items: start; gap: .85rem; }
+  .work-project-copy p { max-width: 54ch; }
+  .work-project-preview--agent-characters { aspect-ratio: 4 / 5; }
+}
+
+@media (max-width: 900px) {
+  .page.preview-page {
+    --preview-header-height: 7.5rem;
+    --wallpaper-fade: clamp(5rem, 16svh, 10rem);
+  }
+  .preview-page .hero-content {
+    --hero-name-size: clamp(3.8rem, 12.35vw, 7.85rem);
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, .65fr);
+    gap: clamp(1rem, 4vw, 2rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .page.preview-page {
+    --gutter: clamp(18px, 5vw, 24px);
+    --wallpaper-fade: clamp(2.5rem, 9vw, 3.75rem);
+    --wallpaper-phone-top: #78392e;
+  }
+
+  /* Let the header grow with the links. Paint behind the shared wake. */
+  .preview-page > .site-header {
+    position: relative;
+    z-index: auto;
+    inset: auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 44px;
+    gap: 0 .35rem;
+    align-items: center;
+    min-height: 0;
+    padding: .45rem var(--gutter);
+    border: 0;
+  }
+
+  .preview-page > .site-header::before,
+  .preview-page > .site-header::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .preview-page > .site-header::before {
+    inset: 0;
+    z-index: -2;
+    background: var(--wallpaper-phone-top);
+  }
+
+  .preview-page > .site-header::after {
+    inset: auto var(--gutter) 0;
+    border-bottom: 1px solid #f8ceba63;
+  }
+
+  .preview-page > .site-header .site-name {
+    grid-area: 1 / 1;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .preview-page > .site-header .phone-menu-toggle {
+    grid-area: 1 / 2;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    padding: .25rem .55rem;
+    color: inherit;
+    font: 500 .85rem/1.2 var(--font-sans);
+    cursor: pointer;
+  }
+
+  .preview-page > .site-header .phone-menu-toggle,
+  .preview-page > .site-header .theme-toggle {
+    border: 1px solid #f8ceba63;
+    border-radius: 5px;
+    background: #4f251f40;
+  }
+
+  .preview-page > .site-header .phone-menu-toggle:focus-visible {
+    outline: 2px solid var(--wallpaper-ink);
+    outline-offset: 3px;
+  }
+
+  .preview-page > .site-header .phone-menu-toggle svg {
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  .preview-page > .site-header .phone-menu-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  .preview-page > .site-header nav {
+    grid-area: 2 / 1 / auto / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 .65rem;
+    margin: 0;
+    padding-block: .2rem;
+    font-size: .875rem;
+    line-height: 1.22;
+  }
+
+  .preview-page > .site-header .phone-menu-toggle:not([hidden])[aria-expanded="false"] + nav {
+    display: none;
+  }
+
+  .preview-page > .site-header nav a {
+    min-width: 44px;
+    justify-content: flex-start;
+    overflow-wrap: anywhere;
+    padding: .25rem .4rem;
+    border-top: 1px solid #f8ceba32;
+  }
+
+  .preview-page > .site-header .theme-toggle {
+    grid-area: 1 / 3;
+    align-self: center;
+  }
+
+  .preview-page .hero.wallpaper { min-block-size: 0; }
+
+  .preview-page .hero.wallpaper::before {
+    background:
+      linear-gradient(to top, var(--portfolio-bridge) 2px, transparent var(--wallpaper-fade)),
+      linear-gradient(to bottom, var(--wallpaper-phone-top), transparent 55%),
+      radial-gradient(ellipse at 86% 33%, #8f4533, #78392e 55%, #552822 100%);
+  }
+
+  .preview-page .hero-content {
+    grid-template-columns: minmax(0, 1fr) clamp(76px, 25%, 128px);
+    gap: .9rem clamp(10px, 3vw, 18px);
+    padding-block: clamp(1.25rem, 5vw, 2rem) clamp(2.75rem, 10vw, 3.75rem);
+  }
+
+  .preview-page .wallpaper .introduction { display: contents; }
+
+  .preview-page .wallpaper h1 {
+    grid-area: 1 / 1;
+    min-width: 0;
+    container-type: inline-size;
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .preview-page .wallpaper h1 [data-name-line] {
+    font-size: min(clamp(2.85rem, 15vw, 5.4rem), 27cqi);
+    line-height: .85;
+  }
+
+  .preview-page .wallpaper h1 [data-name-line]:last-child { margin-inline-start: .13em; }
+
+  .preview-page .wallpaper .portrait {
+    grid-area: 1 / 2;
+    width: 100%;
+    padding: .25rem;
+  }
+
+  .preview-page .wallpaper .introduction > p {
+    grid-area: 2 / 1 / auto / -1;
+    max-width: 44ch;
+  }
+
+  .preview-page .wallpaper .hero-links {
+    grid-area: 3 / 1 / auto / -1;
+    margin: 0;
+  }
+
+  .preview-page #about-me,
+  .preview-page :is(.open-source, .leadership, .goals, .elsewhere) {
+    padding-block: clamp(1.85rem, 7.5vw, 2.65rem);
+  }
+
+  .preview-page .about-accordion { margin-top: 1.35rem; }
+
+  .preview-page main > section:not(.wallpaper) h2 {
+    font-size: clamp(2rem, 9vw, 2.85rem);
+    overflow-wrap: anywhere;
+  }
+
+  .preview-page .work-heading {
+    gap: .9rem;
+    padding-block: 1.9rem 1.25rem;
+  }
+
+  .preview-page .work-heading .portrait-projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .2rem .85rem;
+  }
+
+  .preview-page .work-heading .map-node {
+    min-height: 44px;
+    padding-block: .4rem;
+    overflow-wrap: anywhere;
+  }
+
+  .preview-page #work .work-project {
+    gap: .7rem;
+    padding-block: 1.35rem;
+  }
+
+  .preview-page :is(.open-source, .leadership, .goals) { gap: 1.15rem; }
+  .preview-page .profile-links { gap: .35rem 1.25rem; }
+}
+
+@media (max-height: 720px) {
+  /* Ease in more of the light fade as the hero gets room below its links. */
+  :root[data-theme="light"] .page.preview-page {
+    --wallpaper-fade: clamp(2.25rem, calc(2.25rem + (100svh - 560px) * .6), 9rem);
+  }
+}
+
+/* ══ ASCII wake ════════════════════════════════════════════ */
+.asc {
+  --fill-on: var(--primary);
+  --ink: var(--foreground);
+  position: relative;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.asc-canvas { display: block; color: var(--fill-on, var(--ink)); }
+
+.asc--page {
+  --wake-hero-ink: var(--wallpaper-ink);
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  touch-action: auto;
+  cursor: inherit;
+}
+
+.asc--page .asc-canvas { width: 100%; height: 100%; }
+
+@media (forced-colors: active) {
+  .asc--page { display: none; }
+}
+
+/* ══ Page preloader ════════════════════════════════════════
+   SmoothUI's PagePreloader curtain. The static .boot-curtain covers first
+   paint until the module mounts the animated one in the same place. Without
+   JavaScript, or with Reduce Motion, neither appears. If the module never
+   loads, the static curtain gives way on its own after four seconds. */
+:root { --preloader-bg: #78392e; }
+.pp-root { overflow: hidden; }
+.pp-fixed { position: fixed; inset: 0; z-index: 100; }
+.pp-contained { position: absolute; inset: 0; z-index: 40; }
+.pp-layer { position: absolute; inset: 0; }
+.pp-row { display: flex; }
+.pp-half { width: 50%; height: 100%; }
+.pp-stair { flex: 1; height: 100%; }
+.pp-grid { display: grid; }
+.pp-center { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.pp-word-box { position: relative; height: 2rem; overflow: hidden; }
+.pp-word { display: block; color: var(--wallpaper-ink, #fff2e1); font-size: 1.25rem; font-weight: 500; line-height: 1.75rem; }
+.pp-fill { background: var(--preloader-bg); }
+.pp-sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.boot-curtain { display: none; }
+html[data-preload="on"] .boot-curtain {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  animation: boot-curtain-failsafe 0s linear 4s forwards;
+}
+.boot-curtain i { flex: 1; background: var(--preloader-bg); }
+@keyframes boot-curtain-failsafe { to { visibility: hidden; } }
+
+/* ══ Pixel name ════════════════════════════════════════════
+   SmoothUI's PixelFlowField draws the hero name. The heading text stays in
+   the page and turns transparent only while the field is drawing. */
+.pixel-name-canvas { position: absolute; z-index: 0; display: block; pointer-events: none; }
+/* Above the particle page: pinned to the screen, the canvas moved with the hero. */
+.pixel-name-layer {
+  position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / calc(1 - var(--top-fade, 0))) 0, #000 300px);
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / calc(1 - var(--top-fade, 0))) 0, #000 300px);
+}
+.pixel-name-layer .pixel-name-canvas { will-change: transform; }
+.preview-page .wallpaper h1.pixel-name-on [data-name-line] { color: transparent; }
+@media (forced-colors: active) {
+  .pixel-name-canvas, .pixel-name-layer { display: none; }
+  .preview-page .wallpaper h1.pixel-name-on [data-name-line] { color: CanvasText; }
+}
+
+/* ══ ParticleScroll ════════════════════════════════════════
+   Only where the browser can draw HTML into a canvas. The page then scrolls
+   inside .particle-content instead of the window. */
+html.particle-page, html.particle-page body { height: 100%; overflow: hidden; }
+.particle-shell { position: fixed; inset: 0; }
+.particle-source, .particle-output { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.particle-output { pointer-events: none; }
+/* The cursor trail sits over the page canvas here. On the dark theme it only
+   lightens, so text and photos read as if the trail were behind them. */
+.particle-shell .asc--page { --wake-hero-ink: #fff2e1; z-index: 1; mix-blend-mode: screen; }
+:root[data-theme="light"] .particle-shell .asc--page { mix-blend-mode: normal; }
+.particle-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+  scrollbar-color: var(--border) var(--background);
+}
+html[data-motion="off"] .particle-content { scroll-behavior: auto; }
+
+/* ══ Hover extras and contribution graph ═══════════════════ */
+/* Project peek */
+.project-peek {
+  position: fixed; left: 0; top: 0; z-index: 30; width: clamp(220px, 22vw, 320px);
+  padding: 6px; border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  border-radius: 10px; background: color-mix(in srgb, var(--background) 88%, #000);
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / .55);
+  pointer-events: none; opacity: 0; scale: .92; transform-origin: 0 30%;
+  transition: opacity 180ms ease-out, scale 260ms cubic-bezier(.16,1,.3,1);
+}
+.particle-shell .project-peek { position: absolute; }
+.project-peek.is-shown { opacity: 1; scale: 1; }
+.project-peek img { display: block; width: 100%; max-height: 220px; object-fit: cover; object-position: top; border-radius: 6px; }
+
+/* Magnetic links */
+.arrow-link.is-magnetic { transition: transform 380ms cubic-bezier(.2,.9,.3,1.4); will-change: transform; }
+.arrow-link.is-magnetic:hover { transition-duration: 120ms; transition-timing-function: ease-out; }
+
+/* Contribution graph */
+.contrib { margin: 28px 0 0; max-width: 34rem; }
+.contrib-grid {
+  display: grid; grid-template-rows: repeat(7, auto); grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr); gap: 2px;
+}
+.contrib-cell {
+  display: block; aspect-ratio: 1; border-radius: 1.5px;
+  background: color-mix(in srgb, var(--foreground) 9%, transparent);
+}
+.contrib-cell.is-pad { visibility: hidden; }
+.contrib-cell[data-level="1"] { background: color-mix(in srgb, var(--primary) 38%, transparent); }
+.contrib-cell[data-level="2"] { background: color-mix(in srgb, var(--primary) 60%, transparent); }
+.contrib-cell[data-level="3"] { background: color-mix(in srgb, var(--primary) 82%, transparent); }
+.contrib-cell[data-level="4"] { background: var(--primary); box-shadow: 0 0 6px color-mix(in srgb, var(--primary) 60%, transparent); }
+.contrib.is-waiting .contrib-cell { opacity: 0; scale: .4; }
+.contrib.is-in .contrib-cell {
+  animation: contrib-in 420ms cubic-bezier(.16,1,.3,1) backwards;
+  animation-delay: calc(var(--w, 0) * 14ms);
+}
+@keyframes contrib-in { from { opacity: 0; scale: .4; } }
+.contrib figcaption { margin-top: 10px; font-size: 14px; color: var(--muted-foreground); }
+.contrib figcaption strong { color: var(--foreground); font-weight: 600; }
+.contrib-asof { opacity: .75; }
+
+@media (forced-colors: active) {
+  .project-peek { display: none; }
+}
+
+/* ══ Background depth ══════════════════════════════════════
+   Static layers only: soft light pools down the page, a gentle edge vignette,
+   fine grain, and lifted cards. Nothing here animates, so the particle page
+   captures it once and scrolling stays as fast as before. */
+.page.preview-page {
+  --depth-glow: rgb(255 172 140 / .085);
+  --depth-glow-2: rgb(214 106 78 / .07);
+  --depth-shade: rgb(10 4 3 / .38);
+  --depth-grain-opacity: .05;
+  --depth-lift: 0 1px 2px rgb(0 0 0 / .25), 0 10px 24px -6px rgb(0 0 0 / .35), 0 30px 60px -20px rgb(0 0 0 / .45);
+}
+:root[data-theme="light"] .page.preview-page {
+  --depth-glow: rgb(255 255 255 / .55);
+  --depth-glow-2: rgb(205 120 90 / .12);
+  --depth-shade: rgb(120 60 40 / .14);
+  --depth-grain-opacity: .035;
+  --depth-lift: 0 1px 2px rgb(90 40 25 / .10), 0 10px 24px -8px rgb(90 40 25 / .18), 0 30px 60px -24px rgb(90 40 25 / .22);
+}
+.page.preview-page::after {
+  content: "";
+  position: absolute;
+  inset: 100svh 0 0;
+  /* Above the section backgrounds (-2) so the light runs across section edges. */
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 40rem);
+  mask-image: linear-gradient(transparent, #000 40rem);
+  background:
+    radial-gradient(60rem 40rem at 12% 8%, var(--depth-glow), transparent 70%),
+    radial-gradient(50rem 36rem at 92% 24%, var(--depth-glow-2), transparent 70%),
+    radial-gradient(64rem 40rem at 18% 46%, var(--depth-glow-2), transparent 70%),
+    radial-gradient(56rem 38rem at 88% 66%, var(--depth-glow), transparent 70%),
+    radial-gradient(60rem 40rem at 30% 90%, var(--depth-glow-2), transparent 70%),
+    linear-gradient(90deg, var(--depth-shade), transparent 18%, transparent 82%, var(--depth-shade));
+}
+.page.preview-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--depth-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.preview-page .work-project-preview,
+.preview-page .wallpaper .portrait,
+.preview-page .about-accordion .acc-cell { box-shadow: var(--depth-lift); }
+.preview-page a.work-project-preview { transition: box-shadow .3s, transform .3s, border-color .2s; }
+
+/* ══ Phone polish ══════════════════════════════════════════ */
+@media (max-width: 600px) {
+  /* The full year at a readable size: swipe back through it, newest weeks first. */
+  .contrib-grid {
+    grid-auto-columns: 10px; gap: 3px;
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    padding: 4px 0;
+    /* Its width comes from the column, never from the 53 weeks inside it. */
+    inline-size: 100%; contain: inline-size;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5rem);
+    mask-image: linear-gradient(90deg, transparent, #000 2.5rem);
+  }
+  .contrib-grid::-webkit-scrollbar { display: none; }
+  .contrib-cell { border-radius: 2px; }
+  .contrib-host, .contrib { min-width: 0; max-width: 100%; }
+}
+
+/* ══ Deeper background (below the hero) ════════════════════
+   Static, so the particle page captures it once: stronger light pools,
+   a fine linen texture (light and dark flecks with faint fibres, from a
+   seamless PNG tile; large soft blotches read as smears), and a faint dot grid in each
+   section that echoes the hero and fades out toward its edges. */
+.page.preview-page {
+  --depth-glow: rgb(255 172 140 / .14);
+  --depth-glow-2: rgb(214 106 78 / .11);
+  --depth-shade: rgb(10 4 3 / .45);
+  --depth-dot: rgb(255 205 180 / .075);
+  --depth-mottle: url("assets/texture/linen-dark.png?v=2");
+}
+:root[data-theme="light"] .page.preview-page {
+  --depth-glow: rgb(255 255 255 / .7);
+  --depth-glow-2: rgb(205 120 90 / .16);
+  --depth-shade: rgb(120 60 40 / .18);
+  --depth-dot: rgb(120 60 40 / .09);
+  --depth-mottle: url("assets/texture/linen-light.png");
+}
+.page.preview-page::after {
+  background:
+    radial-gradient(60rem 40rem at 12% 8%, var(--depth-glow), transparent 70%),
+    radial-gradient(50rem 36rem at 92% 24%, var(--depth-glow-2), transparent 70%),
+    radial-gradient(64rem 40rem at 18% 46%, var(--depth-glow-2), transparent 70%),
+    radial-gradient(56rem 38rem at 88% 66%, var(--depth-glow), transparent 70%),
+    radial-gradient(60rem 40rem at 30% 90%, var(--depth-glow-2), transparent 70%),
+    linear-gradient(90deg, var(--depth-shade), transparent 18%, transparent 82%, var(--depth-shade)),
+    var(--depth-mottle) 0 0 / 256px 256px repeat;
+}
+.preview-page main > section:not(.wallpaper) { position: relative; }
+.preview-page main > section:not(.wallpaper)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--depth-dot) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  background-position: 50% 0;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000, transparent 78%);
+}
+
+/* ══ Portrait ASCII lens (hover the hero portrait) ═════════ */
+.hero .portrait { position: relative; }
+.portrait-ascii { position: absolute; pointer-events: none; z-index: 2; }
+.portrait-ascii--overlay { left: 0; top: 0; z-index: 3; will-change: transform; }
+@media (forced-colors: active) { .portrait-ascii { display: none; } }
