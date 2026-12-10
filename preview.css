@@ -882,7 +882,7 @@ html[data-motion="off"] .particle-content { scroll-behavior: auto; }
 .portrait-ascii--overlay { left: 0; top: 0; z-index: 3; will-change: transform; }
 @media (forced-colors: active) { .portrait-ascii { display: none; } }
 
-/* Phone hero shortcut: OnCue line + See my work (phones only) */
+/* Phone hero shortcut: See my work (phones only) */
 .hero-jump { display: none; }
 @media (max-width: 600px) {
   .preview-page .wallpaper .hero-jump {
@@ -892,20 +892,6 @@ html[data-motion="off"] .particle-content { scroll-behavior: auto; }
     justify-items: start;
   }
   .preview-page .wallpaper .hero-links { grid-area: 4 / 1 / auto / -1; }
-  .preview-page .wallpaper .hero-jump-line {
-    margin: 0;
-    max-width: 44ch;
-    color: var(--wallpaper-ink);
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-  .preview-page .wallpaper .hero-jump-line a {
-    color: var(--wallpaper-accent);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: .18em;
-    white-space: nowrap;
-  }
   .preview-page .wallpaper .hero-jump-button {
     display: inline-flex;
     align-items: center;
