@@ -685,6 +685,7 @@ html[data-preload="on"] .boot-curtain {
    SmoothUI's PixelFlowField draws the hero name. The heading text stays in
    the page and turns transparent only while the field is drawing. */
 .pixel-name-canvas { position: absolute; z-index: 0; display: block; pointer-events: none; }
+.pixel-name-relief[hidden] { display: none; }
 /* Above the particle page: pinned to the screen, the canvas moved with the hero. */
 .pixel-name-layer {
   position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none;
