@@ -309,7 +309,7 @@
   text-wrap: balance;
 }
 
-.preview-page .work-heading .portrait-projects { margin: 0; }
+.preview-page .work-heading .portrait-projects { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .preview-page .work-heading .map-node { min-height: 48px; padding-block: 10px 0; }
 
 .preview-page #work .work-project {
@@ -357,6 +357,12 @@
 }
 
 .work-project-preview img { display: block; width: 100%; height: auto; }
+.work-project-credit {
+  padding: .45rem .65rem;
+  color: var(--muted-foreground);
+  font-size: .8rem;
+  line-height: 1.45;
+}
 a.work-project-preview:hover { border-color: var(--primary); }
 
 .work-project-preview--agent-characters {
